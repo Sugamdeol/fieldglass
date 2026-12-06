@@ -16,6 +16,14 @@ const good = {
 
 function clone(o) { return JSON.parse(JSON.stringify(o)); }
 
+test("camera preview is configured for autoplay and explicitly starts playback", () => {
+  const fs = require("node:fs");
+  const html = fs.readFileSync(require.resolve("./index.html"), "utf8");
+  const app = fs.readFileSync(require.resolve("./app.js"), "utf8");
+  assert.match(html, /<video id="cam"[^>]*\bautoplay\b[^>]*\bplaysinline\b[^>]*\bmuted\b/);
+  assert.match(app, /video\.srcObject\s*=\s*stream[\s\S]*?video\.play\(\)/);
+});
+
 test("a complete reply is accepted and scores well", () => {
   const r = F.read(clone(good));
   assert.strictEqual(r.refused, false);
