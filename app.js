@@ -328,8 +328,15 @@
     }
     navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false })
       .then(function (stream) {
-        $("#cam").srcObject = stream;
+        var video = $("#cam");
+        video.srcObject = stream;
         S.stream = stream;
+        var playback = video.play();
+        if (playback && typeof playback.catch === "function") {
+          playback.catch(function () {
+            status("The camera preview could not start. Use Choose a photo instead.", "err");
+          });
+        }
         $("#camWrap").classList.add("on");
         status("Camera on. Point it at something, then press Capture.", "");
       })
